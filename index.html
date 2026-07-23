@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment Inspection Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Main Navigation & Search Command Bar -->
+    <header class="app-header">
+        <div class="header-container">
+            <h1>⚙️ Equipment Inspection Tracker</h1>
+            <div class="search-box">
+                <input type="date" id="searchDate" aria-label="Search History Target Calendar Date">
+                <button id="searchBtn">🔍 Load History</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-workspace">
+        <!-- Global Async Event Action Processing Banner -->
+        <div id="globalLoader" class="loader-state hidden">Loading storage arrays...</div>
+        <div id="searchFeedback" class="feedback-banner hidden"></div>
+
+        <!-- Meta Context Input Workspace -->
+        <section class="meta-section">
+            <h2>📋 Area Information</h2>
+            <div class="meta-grid">
+                <div class="form-control">
+                    <label for="orgName">Organisation</label>
+                    <input type="text" id="orgName" placeholder="Company">
+                </div>
+                <div class="form-control">
+                    <label for="location">Location / Area Details</label>
+                    <input type="text" id="location" placeholder="Location">
+                </div>
+                <div class="form-control">
+                    <label for="dept">Department Context</label>
+                    <input type="text" id="dept" placeholder="Department">
+                </div>
+                <div class="form-control">
+                    <label for="equipName">Equipment Name (Triggers Reset on Change)</label>
+                    <input type="text" id="equipName" placeholder="Equipment name...">
+                </div>
+                <div class="form-control">
+                    <label for="techName">Technician Name</label>
+                    <input type="text" id="techName" placeholder="Enter name...">
+                </div>
+                <div class="form-control">
+                    <label for="inspectionDate">Inspection Run Date</label>
+                    <input type="date" id="inspectionDate">
+                </div>
+            </div>
+
+            <!-- Layout Template Management Interface Controls -->
+            <div class="template-toolbar">
+                <button id="saveTemplateBtn" class="template-btn save">💾 Save Layout</button>
+                <div class="load-template-group">
+                    <select id="templateSelector">
+                        <option value="">-- Load Saved Template</option>
+                    </select>
+                    <button id="loadTemplateBtn" class="template-btn load">🔄 Load Template</button>
+                </div>
+                <button id="resetTemplateBtn" class="template-btn reset">🗑️ Wipe</button>
+            </div>
+        </section>
+
+        <!-- Dynamic Entry Module for Constructing Sub-Assemblies & Separate Tasks -->
+        <section class="dynamic-addition-section">
+            <h2>⚡ Inspection Breakdown</h2>
+            <div id="formErrorMessage" class="error-banner hidden"></div>
+            <form id="customTaskForm" class="inline-entry-form">
+                <input type="text" id="targetSubAssembly" placeholder="Sub-Assembly" required>
+                <input type="text" id="targetTaskActivity" placeholder="Task" required>
+                <button type="submit" class="accent-btn">+ Add Task</button>
+            </form>
+        </section>
+
+        <!-- Main Run Sheet Grouping Matrix Table View -->
+        <section class="matrix-section">
+            <div class="section-title-bar">
+                <h2>🛠️ Inspection Report</h2>
+                <div class="timestamp-badge" id="liveTimestamp">Shift Log Initiated: --:--:--</div>
+            </div>
+            
+            <div class="responsive-table-scroll">
+                <table class="inspection-table">
+                    <thead>
+                        <tr>
+                            <th>Inspection Tasks Activity Breakdown</th>
+                            <th class="w-15">Status Assessment</th>
+                            <th>Observations / Findings / Notes</th>
+                            <th class="w-20">Evidence Attachment Media</th>
+                            <th class="w-5">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="checklistGridBody">
+                        <!-- Grouped hierarchical task layouts injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Media Hub Capture Interface Modal Portal Overlay -->
+        <div id="cameraModal" class="modal-overlay hidden">
+            <div class="modal-box">
+                <h3>📷 Capture</h3>
+                <div class="capture-mode-container">
+                    <label><input type="radio" name="mediaMode" value="image" checked> 🖼️ Photo Snap</label>
+                    <label><input type="radio" name="mediaMode" value="video"> 🎥 Video Clip Capture</label>
+                </div>
+                
+                <video id="videoFeed" autoplay playsinline></video>
+                <div id="recordingTimer" class="recording-timer hidden">REC: 00s</div>
+                
+                <div class="modal-actions">
+                    <button id="captureActionBtn" class="accent-btn">Execute Action</button>
+                    <button id="closeCameraBtn" class="cancel-btn">Dismiss Portal</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Master Shift Operations Action Panel Dock -->
+        <section class="action-dock">
+            <button id="saveInspectionBtn" class="primary-save-btn">💾 Save Shift Report</button>
+            
+            <div class="export-options-card">
+                <h3>📄 Export Inspection Report</h3>
+                <div class="share-export-panel">
+                    <input type="text" id="exportFileName" placeholder="File Name (Optional)">
+                    <select id="exportFormatSelector">
+                        <option value="html">HTML Web Document (.html)</option>
+                        <option value="doc">Microsoft Word Document (.doc)</option>
+                        <option value="pdf">PDF Document (Print / Save As PDF)</option>
+                    </select>
+                    <button id="exportFileBtn" class="share-btn">📥 Download</button>
+                    <button type="button" id="shareDirectBtn" onclick="shareReport()" style="background-color: #2563eb; color: white; padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; margin-left: 8px;">
+    📤 Share Directly (Email / Apps)</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
